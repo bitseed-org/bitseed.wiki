@@ -20,9 +20,11 @@ In your SSH terminal window, type:
 
 `wget`  
 
-Then paste the link you copied in the previous step and press *Enter*. The result should look like this, but with the link address you just copied:  
+Then paste the link you copied in the previous step. The result should look like this, but with the link address you just copied:  
 
 `wget https://github.com/jedisct1/libsodium/archive/1.0.10.zip`  
+
+Press *Enter*.
 
 Copy the file name after the last forward-slash in the link copied above. In this example, the file name is *1.0.10.zip*.  
 
@@ -30,9 +32,11 @@ In your SSH terminal window, type:
 
 `unzip`  
 
-Then paste the file name copied in the previous step and press *Enter*. The result should look like this, but with the file name you just copied:  
+Then paste the file name copied in the previous step. The result should look like this, but with the file name you just copied:  
 
 `unzip 1.0.10.zip`  
+
+Press *Enter*.
 
 After the file finishes unzipping, enter the following commands:  
 
@@ -86,9 +90,11 @@ In your SSH terminal window, type:
 
 `wget`  
 
-Then paste the link you copied in the previous step and press enter. The result should look like this, but with the link address you just copied:  
+Then paste the link you copied in the previous step. The result should look like this, but with the link address you just copied:  
 
 `wget https://github.com/OpenBazaar/OpenBazaar-Server/archive/v0.1.8.zip`  
+
+Press *Enter*.
 
 Copy the file name after the last forward-slash in the link copied above. In this example, the file name is *v0.1.8.zip*.  
 
@@ -96,9 +102,11 @@ Copy the file name after the last forward-slash in the link copied above. In thi
 
 `unzip`  
 
-Then paste the file name copied in the previous step and press enter. The result should look this, but with the file name you just copied:  
+Then paste the file name copied in the previous step. The result should look this, but with the file name you just copied:  
 
 `unzip v0.1.8.zip`  
+
+Press *Enter*.
 
 Copy just the numbers in the version number of the zip file you just unzipped e.g. *0.1.8*  
 

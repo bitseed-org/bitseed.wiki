@@ -4,9 +4,9 @@
 
 Open an SSH terminal on your desktop and SSH into Bitseed (instructions [here](https://bitseed.org/bitseed-bitcoin-edition-quickstart-guide/)) then enter the following commands:  
 
-    sudo apt-get update  
+`sudo apt-get update`   
 
-    sudo apt-get install build-essential libssl-dev libffi-dev python-dev openssl python-pip libzmq3-dev  
+`sudo apt-get install build-essential libssl-dev libffi-dev python-dev openssl python-pip libzmq3-dev`  
 
 In your desktop web browser, go to:  
 

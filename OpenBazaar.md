@@ -12,121 +12,137 @@ In your desktop web browser, go to:
 
 https://github.com/jedisct1/libsodium/releases  
 
-Under the latest release at the top of the page, find the file Source code (zip).  
+Under the latest release at the top of the page, find the file *Source code (zip)*.  
 
-Right click on the link to this file and click copy link address.  
+Right click on the link to this file and click *copy link address*.  
 
 In your SSH terminal window, type:  
 
-    wget  
+`wget`  
 
-Then paste the link you copied in the previous step and press enter. The result should look like this, but with the link address you just copied:
+Then paste the link you copied in the previous step and press *Enter*. The result should look like this, but with the link address you just copied:  
 
-wget wget https://github.com/jedisct1/libsodium/archive/1.0.10.zip
-Copy the file name after the last forward-slash in the link copied above. In this example, the file name is 1.0.10.zip.
+`wget https://github.com/jedisct1/libsodium/archive/1.0.10.zip`  
 
-In your SSH terminal window, type:
+Copy the file name after the last forward-slash in the link copied above. In this example, the file name is *1.0.10.zip*.  
 
-unzip
-Then paste the file name copied in the previous step and press enter. The result should look like this, but with the file name you just copied:
+In your SSH terminal window, type:  
 
-unzip 1.0.10.zip
-After the file finishes unzipping, enter the following commands:
+`unzip`  
 
-cd libsodium-1.0.10
+Then paste the file name copied in the previous step and press *Enter*. The result should look like this, but with the file name you just copied:  
 
-./autogen.sh
+`unzip 1.0.10.zip`  
 
-./configure
+After the file finishes unzipping, enter the following commands:  
 
-make
-Wait for libsodium to finish building. This step will take about twenty minutes. Then enter the following commands:
+`cd libsodium-1.0.10`  
 
-sudo make install
+`./autogen.sh`  
 
-cd ..
+`./configure`  
 
-sudo pip install cryptography
+`make`  
 
-sudo apt-get install autoconf pkg-config libtool
+Wait for libsodium to finish building. This step will take about twenty minutes. Then enter the following commands:  
 
-git clone https://github.com/zeromq/libzmq
+`sudo make install`  
 
-cd libzmq
+`cd ..`  
 
-./autogen.sh && ./configure && make -j 4
+`sudo pip install cryptography`  
 
-sudo make install
+`sudo apt-get install autoconf pkg-config libtool`  
 
-sudo ldconfig
+`git clone https://github.com/zeromq/libzmq`  
 
-cd ..
+`cd libzmq`  
 
-sudo apt-get install npm
+`./autogen.sh && ./configure && make -j 4`  
 
-curl -sL https://deb.nodesource.com/setup_0.12 | sudo bash -
+`sudo make install`  
 
-sudo apt-get install -y nodejs
+`sudo ldconfig`  
 
-npm install electron-prebuilt
-In your desktop web browser, go to:
+`cd ..`  
 
-https://github.com/OpenBazaar/OpenBazaar-Server/releases
+`sudo apt-get install npm`  
 
-Under the latest release at the top of the page, find the file Source code (zip).
+`curl -sL https://deb.nodesource.com/setup_0.12 | sudo bash -`  
 
-Right click on the link to this file and click copy link address.
+`sudo apt-get install -y nodejs`  
 
-In your SSH terminal window, type:
+`npm install electron-prebuilt`  
 
-wget
-Then paste the link you copied in the previous step and press enter. The result should look like this, but with the link address you just copied:
+In your desktop web browser, go to:  
 
-wget https://github.com/OpenBazaar/OpenBazaar-Server/archive/v0.1.8.zip
-Copy the file name after the last forward-slash in the link copied above. In this example, the file name is v0.1.8.zip.
+https://github.com/OpenBazaar/OpenBazaar-Server/releases  
 
-In your SSH terminal window, type:
+Under the latest release at the top of the page, find the file *Source code (zip)*.  
 
-unzip
-Then paste the file name copied in the previous step and press enter. The result should look this, but with the file name you just copied:
+Right click on the link to this file and click *copy link address*.  
 
-unzip v0.1.8.zip
-Copy just the numbers in the version number of the zip file you just unzipped e.g. 0.1.8
+In your SSH terminal window, type:  
+
+`wget`  
+
+Then paste the link you copied in the previous step and press enter. The result should look like this, but with the link address you just copied:  
+
+`wget https://github.com/OpenBazaar/OpenBazaar-Server/archive/v0.1.8.zip`  
+
+Copy the file name after the last forward-slash in the link copied above. In this example, the file name is *v0.1.8.zip*.  
+
+`In your SSH terminal window, type:`  
+
+`unzip`  
+
+Then paste the file name copied in the previous step and press enter. The result should look this, but with the file name you just copied:  
+
+`unzip v0.1.8.zip`  
+
+Copy just the numbers in the version number of the zip file you just unzipped e.g. *0.1.8*  
 
 Then type:
 
-cd OpenBazaar-Server-
-And paste the version number immediately after the dash. The command will look like this, but with the server version you just copied:
+`cd OpenBazaar-Server-`  
 
-cd OpenBazaar-Server-0.1.8
-Press Enter, then enter the following commands:
+And paste the version number immediately after the dash. The command will look like this, but with the server version you just copied:  
 
-sudo pip install -r requirements.txt
+`cd OpenBazaar-Server-0.1.8`  
 
-python openbazaard.py start
-Wait for the GUID to be generated. After about ten minutes, press ctrl+C to stop the server. Then copy+paste:
+Press *Enter*, then enter the following commands:  
 
-nano /home/linaro/OpenBazaar-Server-
-And paste the version number followed by /ob.cfg. The whole line will look like this, but with the server version you just copied:
+`sudo pip install -r requirements.txt`  
 
-nano /home/linaro/OpenBazaar-Server-0.2.0/ob.cfg
-Press Enter. The configuration file will appear.
+`python openbazaard.py start`  
 
-Hit the down arrow until you find these lines:
+Wait for the GUID to be generated. After about ten minutes, press *ctrl+C* to stop the server. Then copy+paste:  
 
-#USERNAME=username
-#PASSWORD=password
-Remove the # at the beginning of each of these lines and change the lower case username and password to your own login info for your store. Use a password manager like KeePass (Windows or Linux/OS X) to save this information.
+`nano /home/linaro/OpenBazaar-Server-`  
 
-Press ctrl+x to exit, then press y, then press Enter to save. Then enter the following command:
+And paste the version number followed by */ob.cfg*. The whole line will look like this, but with the server version you just copied:  
 
-python openbazaard.py start -d --allowip=0.0.0.0
-OpenBazaar is now running on Bitseed!
+`nano /home/linaro/OpenBazaar-Server-0.2.0/ob.cfg`  
 
-Go to the desktop you want to use OpenBazaar with and install the OpenBazaar client from https://openbazaar.org.
+Press *Enter*. The configuration file will appear.  
 
-Run the OpenBazaar client and go through the setup process. Then in the Menu go to Settings --> Advanced --> Server Settings and change the server setting from localhost to the local IP address of the Bitseed node hosting the OpenBazaar server.
+Hit the down arrow until you find these lines:  
 
-Enter the username and password that you set in the OpenBazaar server configuration file, then save the changes.
+    #USERNAME=username
+    #PASSWORD=password  
 
-You are now viewing and controlling your own self-hosted OpenBazaar server. Any stores or user profiles that you create with your desktop client will be self-hosted on your Bitseed server and served to other OpenBazaar peers over Bitseed's internet connection. If you want to protect your OpenBazaar server's IP address from peers on the network, follow the instructions in the Virtual Private Network (VPN) How-To published by the OpenBazaar team. For OpenBazaar support, join the OpenBazaar Slack community or contact the team by email.
+Remove the # at the beginning of each of these lines and change the lower case username and password to your own login info for your store. Use a password manager like KeePass ([Windows](http://keepass.info/download.html) or [Linux/OS X](https://www.keepassx.org/downloads)) to save this information.  
+
+Press *ctrl+x* to exit, then press *y*, then press *Enter* to save. Then enter the following command:  
+
+`python openbazaard.py start -d --allowip=0.0.0.0`  
+
+OpenBazaar is now running on Bitseed!  
+
+Go to the desktop you want to use OpenBazaar with and install the OpenBazaar client from https://openbazaar.org.  
+
+Run the OpenBazaar client and go through the setup process. Then in the Menu go to *Settings --> Advanced --> Server Settings* and change the server setting from localhost to the local IP address of the Bitseed node hosting the OpenBazaar server.  
+
+Enter the username and password that you set in the OpenBazaar server configuration file, then save the changes.  
+
+You are now viewing and controlling your own self-hosted OpenBazaar server. Any stores or user profiles that you create with your desktop client will be self-hosted on your Bitseed server and served to other OpenBazaar peers over Bitseed's internet connection. If you want to protect your OpenBazaar server's IP address from peers on the network, follow the instructions in the [Virtual Private Network (VPN) How-To](https://github.com/OpenBazaar/OpenBazaar-Server/wiki/Virtual-Private-Network-(VPN)-How-To) published by the OpenBazaar team. For OpenBazaar support, join the OpenBazaar [Slack community](https://openbazaar-slackin-drwasho.herokuapp.com/) or contact the team by [email](http://project@openbazaar.org).  

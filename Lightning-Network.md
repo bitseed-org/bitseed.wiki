@@ -14,41 +14,40 @@ SSH into the node then enter:
 
 `sudo nano /usr/local/bin/getpublicip.sh`
 
-#!/bin/bash  
-#RaspiBolt LND Mainnet: script to get public ip address  
-#/usr/local/bin/getpublicip.sh  
+> #!/bin/bash  
+> #RaspiBolt LND Mainnet: script to get public ip address  
+> #/usr/local/bin/getpublicip.sh  
+> echo 'getpublicip.sh started, writing public IP address every 10 minutes into /run/publicip'  
+> while [ 0 ];  
+> do  
+> printf "PUBLICIP=$(curl -vv ipinfo.io/ip 2> /run/publicip.log)\n" > /run/publicip;  
+> sleep 600  
+> done;  
 
-`echo 'getpublicip.sh started, writing public IP address every 10 minutes into /run/publicip'`  
-`while [ 0 ];`  
-`do`  
-`printf "PUBLICIP=$(curl -vv ipinfo.io/ip 2> /run/publicip.log)\n" > /run/publicip;`  
-`sleep 600`  
-`done;`  
+Make it executable:  
 
-Make it executable:
-$ sudo chmod +x /usr/local/bin/getpublicip.sh
+`sudo chmod +x /usr/local/bin/getpublicip.sh`  
 
-Create corresponding systemd unit, save and exit:
+Create corresponding systemd unit, save and exit:  
 
-`sudo nano /etc/systemd/system/getpublicip.service`
+`sudo nano /etc/systemd/system/getpublicip.service`  
 
-#RaspiBolt LND Mainnet: systemd unit for getpublicip.sh script
-#/etc/systemd/system/getpublicip.service
-
-[Unit]
-Description=getpublicip.sh: get public ip address from ipinfo.io
-After=network.target
-[Service]
-User=root
-Group=root
-Type=simple
-ExecStart=/usr/local/bin/getpublicip.sh
-ExecStartPost=/bin/sleep 5
-Restart=always
-RestartSec=600
-TimeoutSec=10
-[Install]
-WantedBy=multi-user.target
+> #RaspiBolt LND Mainnet: systemd unit for getpublicip.sh script
+> #/etc/systemd/system/getpublicip.service
+> [Unit]
+> Description=getpublicip.sh: get public ip address from ipinfo.io
+> After=network.target
+> [Service]
+> User=root
+> Group=root
+> Type=simple
+> ExecStart=/usr/local/bin/getpublicip.sh
+> ExecStartPost=/bin/sleep 5
+> Restart=always
+> RestartSec=600
+> TimeoutSec=10
+> [Install]
+> WantedBy=multi-user.target
 
 Enable systemd startup:
 
@@ -69,6 +68,7 @@ v0.4.2-beta.tar.gz`
 `ls -la`  
 `sudo install -m 0755 -o root -g root -t /usr/local/bin lnd-linux-386-v0.4.2-beta/*`  
 `lnd --version`  
+
 > lnd version 0.4.2-beta
 
 Note: for further updates, when released by LND Labs, all you need to do is to make this process
@@ -81,51 +81,51 @@ your alias). Save and exit.
 
 `nano /home/bitcoin/.lnd/lnd.conf`  
 
-#RaspiBolt LND Mainnet: lnd configuration
-#/home/bitcoin/.lnd/lnd.conf
-
-[Application Options]
-debuglevel=info
-debughtlc=true
-maxpendingchannels=5
-alias=YOUR_NAME [LND]
-color=#68F442
-[Bitcoin]
-bitcoin.active=1
-#enable either testnet or mainnet
-#bitcoin.testnet=1
-bitcoin.mainnet=1
-bitcoin.node=bitcoind
-[autopilot]autopilot.active=1
-autopilot.maxchannels=5
-autopilot.allocation=0.6
+> #RaspiBolt LND Mainnet: lnd configuration
+> #/home/bitcoin/.lnd/lnd.conf
+> [Application Options]
+> debuglevel=info
+> debughtlc=true
+> maxpendingchannels=5
+> alias=YOUR_NAME [LND]
+> color=#68F442
+> [Bitcoin]
+> bitcoin.active=1
+> #enable either testnet or mainnet
+> #bitcoin.testnet=1
+> bitcoin.mainnet=1
+> bitcoin.node=bitcoind
+> [autopilot]autopilot.active=1
+> autopilot.maxchannels=5
+> autopilot.allocation=0.6
 
 Create LND systemd unit and with the following content:
+
 `sudo nano /etc/systemd/system/lnd.service`
 
-#RaspiBolt LND Mainnet: systemd unit for lnd  
-#/etc/systemd/system/lnd.service  
-[Unit]  
-Description=LND Lightning Daemon  
-Wants=bitcoind.service  
-After=bitcoind.service  
-#for use with sendmail alert  
-#OnFailure=systemd-sendmail@%n  
-[Service]  
-# get var PUBIP from file  
-EnvironmentFile=/run/publicip  
-ExecStart=/usr/local/bin/lnd --externalip=${PUBLICIP}  
-PIDFile=/home/bitcoin/.lnd/lnd.pid  
-User=bitcoin  
-Group=bitcoin  
-LimitNOFILE=128000   
-Type=simple  
-KillMode=process  
-TimeoutSec=180  
-Restart=always  
-RestartSec=60  
-[Install]  
-WantedBy=multi-user.target  
+> #RaspiBolt LND Mainnet: systemd unit for lnd  
+> #/etc/systemd/system/lnd.service  
+> [Unit]  
+> Description=LND Lightning Daemon  
+> Wants=bitcoind.service  
+> After=bitcoind.service  
+> #for use with sendmail alert  
+> #OnFailure=systemd-sendmail@%n  
+> [Service]  
+> #get var PUBIP from file  
+> EnvironmentFile=/run/publicip  
+> ExecStart=/usr/local/bin/lnd --externalip=${PUBLICIP}  
+> PIDFile=/home/bitcoin/.lnd/lnd.pid  
+> User=bitcoin  
+> Group=bitcoin  
+> LimitNOFILE=128000   
+> Type=simple  
+> KillMode=process  
+> TimeoutSec=180  
+> Restart=always  
+> RestartSec=60  
+> [Install]  
+> WantedBy=multi-user.target  
 
 Enable and start LND:  
 `sudo systemctl enable lnd`  
@@ -141,6 +141,7 @@ Monitor the LND logfile in realtime. Exit with Ctrl+C.
 Once LND is started, the process waits for us to create the integrated Bitcoin wallet (it does not use the bitcoind wallet). 
 
 Create the mainnet wallet"
+
 `lncli create`  
 
 These 24 words, combined with your passphrase (optional password) is all that you need to restore your Bitcoin wallet and all Lighting channels. The current state of your channels, however, cannot be recreated from this seed, this requires a continuous backup and is still under development for LND. This information must be kept secret at all times. Write these 24 words down manually on a piece of paper and store it in a safe place. This piece of paper is all an attacker needs to completely empty your wallet! Do not store it on a computer. Do not take a picture with your mobile phone. This information should never be stored anywhere in digital form.
@@ -162,12 +163,14 @@ To open channels and start using it, you need to fund it with some bitcoin. For 
 Generate a new Bitcoin address to receive funds on-chain.
 
 `lncli newaddress np2wkh` 
+
 > "address": "3.........................."
 
 From your regular Bitcoin wallet, send a small amount of bitcoin to this
 address.
 
 Check your LND wallet balance
+
 `lncli walletbalance`  
 
 Monitor your transaction on a Blockchain explorer: https://smartbit.com.au
@@ -176,59 +179,59 @@ Monitor your transaction on a Blockchain explorer: https://smartbit.com.au
 
 As soon as your funding transaction is mined and confirmed, LND will start to open and maintain channels. This feature is called "Autopilot" and is configured in the "lnd.conf" file. If you would like to maintain your channels manually, you can disable the autopilot.
 
-Some commands to try:
+**Some commands to try.**
 
-List all arguments for the command line interface (cli).
+List all arguments for the command line interface (cli):
 
 `lncli`  
 
-Get help for a specific argument.
+Get help for a specific argument:
 
 `lncli help [ARGUMENT]`  
 
-Find out some general stats about your node.
+Find out some general stats about your node:
 
 `lncli getinfo`  
 
-Connect to a peer (you can find some nodes to connect to here: https://1ml.com/).
+Connect to a peer (you can find some nodes to connect to here: https://1ml.com/):
 
 `lncli connect [NODE_URI]`
 
-Check the peers you are currently connected to.
+Check the peers you are currently connected to:
 
 `lncli listpeers`  
 
-Open a channel with a peer.
+Open a channel with a peer:
 
 `lncli openchannel [NODE_PUBKEY] [AMOUNT_IN_SATOSHIS] 0`  
 
-keep in mind that [NODE_URI] includes @IP:PORT at the end, while [NODE_PUBKEY] doesn't.
+Keep in mind that [NODE_URI] includes @IP:PORT at the end, while [NODE_PUBKEY] doesn't.
 
-Check the status of your pending channels.
+Check the status of your pending channels:
 
 `lncli pendingchannels`  
 
-Check the status of your active channels.
+Check the status of your active channels:
 
 `lncli listchannels`
 
-Before paying an invoice, you should decode it to check if the amount and other infos are correct.
+Before paying an invoice, you should decode it to check if the amount and other infos are correct:
 
 `lncli decodepayreq [INVOICE]`
 
-Pay an invoice.
+Pay an invoice:
 
 `lncli payinvoice [INVOICE]`
 
-Check the payments that you sent.
+Check the payments that you sent:
 
 `lncli listpayments`
 
-Create an invoice.
+Create an invoice:
 
 `lncli addinvoice [AMOUNT_IN_SATOSHIS]`
 
-List all invoices.
+List all invoices:
 
 `lncli listinvoices`  
 

@@ -1,5 +1,0 @@
-* [[Home]]
-* [[Bitseed Labs]]
-  * [[21]]
-  * [[OpenBazaar]]
-  * [[Lightning Network]]
